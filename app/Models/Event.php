@@ -22,8 +22,16 @@ class Event extends Model
         'poster_path',
     ];
 
+    protected function casts(): array{
+        return [
+            'starts_at' => 'datetime'
+        ];
+    }
+
     public function club(): BelongsTo
     {
         return $this->belongsTo(Club::class);
     }
+
+
 }

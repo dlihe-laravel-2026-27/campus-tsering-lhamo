@@ -1,94 +1,63 @@
+@props(['title' => 'CAMPUS EVENTS'])
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Campus Events' }}</title>
+    <title>{{ $title }}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #fff;
-            font-family: Arial, sans-serif;
-        }
-
-        .navbar {
-            background-color: #b21f3b;
-            padding: 12px 0;
-        }
-
-        .navbar-brand,
-        .nav-link {
-            color: white !important;
-        }
-
-        .nav-link {
-            opacity: 0.8;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            opacity: 1;
-        }
-
-        .event-card {
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            min-height: 312px;
-        }
-
-        .event-card .card-body {
-            padding: 16px;
-        }
-
-        .event-card h4 {
-            font-size: 25px;
-            color: #222;
-        }
-    </style>
+    {{-- Bootstrap CSS from the CDN. "integrity" makes the browser refuse the file if it was tampered with. --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    {{-- Our colours (red and gold). It comes after Bootstrap, so it wins. --}}
+    <link href="{{ asset('css/theme.css') }}" rel="stylesheet">
 </head>
+<body class="d-flex flex-column min-vh-100">
 
-<body>
-
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}"> Campus Events</a>
+            <a class="navbar-brand" href="{{ route('home') }}">Campus Events</a>
 
-            <button class="navbar-toggler bg-light" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            {{-- On small screens the links fold into this "hamburger" button. --}}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="navbarMenu">
+            <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                           href="{{ route('home') }}">Home</a>
+                        {{-- routeIs() is true on the current page, so that link is highlighted. --}}
+                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}"
-                           href="{{ route('about') }}">About</a>
+                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('events.index') ? 'active' : '' }}"
-                           href="{{ route('events.index') }}">Events</a>
+                        <a class="nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}" href="{{ route('events.index') }}">Event</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
-                           href="{{ route('contact') }}">Contact</a>
+                        <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    {{ $slot }}
+    {{-- flex-grow-1 makes the main area fill the screen, which pushes the footer to the bottom. --}}
+    <main class="container py-4 flex-grow-1">
+        {{ $slot }}
+    </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <footer class="bg-light py-3 border-top">
+        <div class="container text-center text-muted">
+            &copy; {{ date('Y') }} Campus Events
+        </div>
+    </footer>
+
+    {{-- Bootstrap's JavaScript, needed for the navbar's hamburger button. --}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>

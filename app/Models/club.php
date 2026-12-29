@@ -22,3 +22,10 @@ class Club extends Model
         return $this->hasMany(Event::class);
     }
 }
+
+//1 to many 
+//1 club can have many events
+//event does not have many club ,because 1 event can only belong to 1 event is created by single club
+//event belongs to 1 club 
+//friday dance,culture -> 1.dance club //event belong to 1 club 
+//1.dance club. -> friday dance,culture dance//1 club has many event 

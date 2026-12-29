@@ -2,23 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\View\View;
-
 class PageController extends Controller
 {
-    public function home(): View
+    public function home()
     {
         return view('home');
     }
 
-    public function about(): View
+    public function about()
     {
         return view('about');
     }
 
-    public function contact(): View
+    public function contact()
     {
         return view('contact');
     }
+    
 }

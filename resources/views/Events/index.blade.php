@@ -1,102 +1,98 @@
 
-<x-layout title="Events">
+<x-layout title="Upcoming Events">
 
-    <style>
-        body {
-            background-color: #ffffff;
-        }
+    <div class="row align-items-center mb-5">
 
-        .events-heading {
-            font-size: 42px;
-            font-weight: 700;
-            color: #292929;
-            margin-bottom: 18px;
-        }
+        <div class="col-md-8">
+            <h1 class="section-heading">
+                Upcoming Campus Events
+            </h1>
 
-        .event-card {
-            background: #ffffff;
-            border: 1px solid #dddddd;
-            border-radius: 6px;
-            min-height: 312px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-        }
+            <p class="text-muted mb-0">
+                Explore activities organised by our campus clubs.
+            </p>
+        </div>
 
-        .event-card .card-body {
-            padding: 14px;
-        }
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <a href="{{ route('events.create') }}"
+               class="btn btn-primary btn-lg">
+                + New Event
+            </a>
+        </div>
 
-        .event-card h4 {
-            font-size: 25px;
-            color: #222222;
-            margin-bottom: 8px;
-        }
+    </div>
 
-        .event-card p {
-            font-size: 14px;
-            margin-bottom: 16px;
-            color: #333333;
-        }
-    </style>
+    <div class="row">
 
-    <main class="container py-5">
+        @forelse ($events as $event)
 
-        <h1 class="events-heading">
-            Campus Events
-        </h1>
+            <div class="col-md-6 col-lg-4 mb-4">
 
-        <div class="row g-4">
+                <div class="card event-card h-100">
 
-            @foreach ($events as $event)
+                    <div class="card-body p-4">
 
-                <div class="col-md-4">
+                        <!-- Club Name -->
+                        <span class="badge text-bg-warning mb-3">
+                            {{ $event->club->name }}
+                        </span>
 
-                    <div class="card event-card h-100">
-
-                        <div class="card-body">
-
-                            <h4 class="card-title">
+                        <!-- Event Title -->
+                        <h4 class="card-title fw-bold">
+                            <a href="{{ route('events.show', $event) }}"
+                               style="color: #212529; text-decoration: none; cursor: pointer;">
                                 {{ $event->title }}
-                            </h4>
+                            </a>
+                        </h4>
 
-                            <p>
-                                {{ $event->description }}
-                            </p>
+                        <!-- Event Description -->
+                        <p class="text-muted">
+                            {{ Str::limit($event->description, 100) }}
+                        </p>
 
-                            <p>
-                                <strong>Club:</strong>
-                                {{ $event->club->name }}
-                            </p>
+                        <hr>
 
-                            <p>
-                                <strong>Venue:</strong>
-                                {{ $event->venue }}
-                            </p>
+                        <!-- Event Date -->
+                        <p class="mb-2">
+                            <strong>When:</strong>
+                            {{ $event->starts_at->format('d M Y, g:i A') }}
+                        </p>
 
-                            <p>
-                                <strong>Date:</strong>
-                                {{ $event->starts_at->format('d M Y') }}
-                            </p>
+                        <!-- Event Venue -->
+                        <p class="mb-2">
+                            <strong>Where:</strong>
+                            {{ $event->venue }}
+                        </p>
 
-                            <p>
-                                <strong>Time:</strong>
-                                {{ $event->starts_at->format('h:i A') }}
-                            </p>
+                        <!-- Event Capacity -->
+                        <p class="mb-3">
+                            <strong>Places:</strong>
+                            {{ $event->capacity ?? 'Unlimited' }}
+                        </p>
 
-                            <p>
-                                <strong>Capacity:</strong>
-                                {{ $event->capacity }}
-                            </p>
-
-                        </div>
+                       
 
                     </div>
 
                 </div>
 
-            @endforeach
+            </div>
 
-        </div>
+        @empty
 
-    </main>
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    No upcoming events are available at the moment.
+                </div>
+            </div>
+
+        @endforelse
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-4">
+        {{ $events->links() }}
+    </div>
 
 </x-layout>

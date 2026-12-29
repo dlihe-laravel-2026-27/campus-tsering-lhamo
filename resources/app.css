@@ -1,13 +1,41 @@
-body {
-    background-color: #f0f4f8;
-    font-family: Arial, sans-serif;
+
+/* Campus Events Navigation Bar */
+.campus-navbar {
+    background-color: #dc2626;
+    padding: 15px 0;
 }
 
-h1 {
-    color: blue;
-    text-align: center;
+.campus-navbar .navbar-brand {
+    color: white !important;
+    font-size: 24px;
+    font-weight: bold;
+    white-space: wrap;
 }
 
-p {
-    font-size: 18px;
+.campus-navbar .navbar-nav {
+    margin-right: auto;
+    gap: 20px;
+}
+
+.campus-navbar .nav-link {
+    color: white !important;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.campus-navbar .nav-link:hover {
+    color: #ffcccc !important;
+}
+
+.campus-navbar .nav-link.active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+
+@media (max-width: 991px) {
+    .campus-navbar .navbar-nav {
+        gap: 5px;
+        padding-top: 10px;
+    }
 }

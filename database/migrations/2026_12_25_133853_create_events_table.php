@@ -13,13 +13,25 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('club_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->text('description');
+            $table->string('venue');
+            $table->dateTime('starts_at');
+            $table->unsignedInteger('capacity')->nullable();
+            $table->string('poster_path')->nullable();
             $table->timestamps();
         });
     }
 
+
     /**
+     * 
      * Reverse the migrations.
+     * 
      */
+
     public function down(): void
     {
         Schema::dropIfExists('events');

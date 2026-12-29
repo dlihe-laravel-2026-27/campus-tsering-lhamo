@@ -1,0 +1,72 @@
+:root {
+    /* Primary color: Red */
+    --bs-primary: #c32146;
+    --bs-primary-rgb: 195, 33, 70;
+    --bs-link-color: #c32146;
+    --bs-link-color-rgb: 195, 33, 70;
+    --bs-link-hover-color: #9c1a38;
+    --bs-link-hover-color-rgb: 156, 26, 56;
+
+    /* Warning color: Gold */
+    --bs-warning: #f0bb45;
+    --bs-warning-rgb: 240, 187, 69;
+}
+
+/* Primary buttons */
+.btn-primary {
+    --bs-btn-bg: #c32146;
+    --bs-btn-border-color: #c32146;
+    --bs-btn-hover-bg: #9c1a38;
+    --bs-btn-hover-border-color: #9c1a38;
+    --bs-btn-active-bg: #8a1731;
+    --bs-btn-active-border-color: #8a1731;
+    --bs-btn-disabled-bg: #c32146;
+    --bs-btn-disabled-border-color: #c32146;
+    --bs-btn-focus-shadow-rgb: 195, 33, 70;
+}
+
+/* Pagination */
+.pagination {
+    --bs-pagination-active-bg: #c32146;
+    --bs-pagination-active-border-color: #c32146;
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(195, 33, 70, 0.25);
+}
+
+/* Form focus */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #e190a2;
+    box-shadow: 0 0 0 0.25rem rgba(195, 33, 70, 0.25);
+}
+
+/* Checked checkboxes */
+.form-check-input:checked {
+    background-color: #c32146;
+    border-color: #c32146;
+}
+
+/* Navbar brand */
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: #f0bb45;
+}
+
+/* Navbar links */
+.navbar-dark {
+    --bs-navbar-color: rgba(255, 255, 255, 0.9);
+    --bs-navbar-hover-color: #ffffff;
+}
+
+/* Remove underlines from event cards */
+.event-card-link,
+.event-card-link * {
+    text-decoration: none !important;
+}
+
+/* Keep event card text colours */
+.event-card-link {
+    color: inherit;
+    display: block;
+}
