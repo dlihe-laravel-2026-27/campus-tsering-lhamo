@@ -8,15 +8,15 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 class EventController extends Controller
 {
     // DISPLAY ALL EVENTS
     public function index(): View
     {
-        $events = Event::with('club')
-            ->orderBy('starts_at')
-            ->paginate(9);
+         $events = Event::with('club')->withcount('attendees')->orderBy('starts_at')->paginate(9);
+
 
         return view('Events.index', [
             'events' => $events,
@@ -24,18 +24,23 @@ class EventController extends Controller
     }
 
     // DISPLAY ONE PARTICULAR EVENT
-    public function show(Event $event): View
-    {
-        $event->load('club');
+   // DISPLAY ONE PARTICULAR EVENT
+// DISPLAY ONE PARTICULAR EVENT
+// DISPLAY ONE PARTICULAR EVENT
+public function show(Event $event): View
+{
+    $event->load(['club', 'attendees']);
 
-        return view('Events.show', [
-            'event' => $event,
-        ]);
-    }
-
+   $isRegistered = $event->attendees()->where('user_id', Auth::id())->exists();
+    return view('Events.show', [
+        'event' => $event,
+        'isRegistered' => $isRegistered,
+    ]);
+}
     // SHOW CREATE EVENT PAGE
     public function create(): View
     {
+        Gate::authorize('create', Event::class);
         return view('Events.create', [
             'clubs' => Club::orderBy('name')->get(),
         ]);
@@ -43,7 +48,8 @@ class EventController extends Controller
 
     // STORE A NEW EVENT
     public function store(Request $request): RedirectResponse
-    {
+    {   
+        Gate::authorize('create', Event::class);
         $validated = $request->validate([
             'club_id' => 'required|exists:clubs,id',
             'title' => 'required|string|max:255',
@@ -53,14 +59,7 @@ class EventController extends Controller
             'capacity' => 'nullable|integer|min:1',
         ]);
 
-        $userId = auth()->id()
-            ?? User::where('email', 'campus-events@example.com')->value('id');
-
-        if (!$userId) {
-            abort(500, 'Demo user not found. Please run the ClubEventSeeder.');
-        }
-
-        $validated['user_id'] = $userId;
+       $validated['user_id'] = Auth::id();
 
         $event = Event::create($validated);
 
@@ -72,6 +71,7 @@ class EventController extends Controller
     // EDIT AN EXISTING EVENT
     public function edit(Event $event): View
     {
+        Gate::authorize('update', $event);
         return view('Events.edit', [
             'event' => $event,
             'clubs' => Club::orderBy('name')->get(),
@@ -81,6 +81,7 @@ class EventController extends Controller
     // UPDATE AN EXISTING EVENT
     public function update(Request $request, Event $event): RedirectResponse
     {
+        Gate::authorize('update', $event);
         $validated = $request->validate([
             'club_id' => 'required|exists:clubs,id',
             'title' => 'required|string|max:255',
@@ -100,6 +101,7 @@ class EventController extends Controller
     // DELETE AN EXISTING EVENT
     public function destroy(Event $event): RedirectResponse
     {
+         Gate::authorize('destroy', $event);
         $event->delete();
 
         return redirect()

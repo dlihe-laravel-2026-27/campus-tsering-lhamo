@@ -21,6 +21,10 @@ class Club extends Model
     {
         return $this->hasMany(Event::class);
     }
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 }
 
 //1 to many 

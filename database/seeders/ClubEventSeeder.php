@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Club;
 use App\Models\Event;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 class ClubEventSeeder extends Seeder
 {
     public function run(): void
@@ -17,6 +18,14 @@ class ClubEventSeeder extends Seeder
                 'name' => 'Campus Admin',
                 'password' => Hash::make('Campus@12345'),
             ]
+        );
+        // Create a student for event registration.
+        $student = User::firstOrCreate(
+            ['email' => 'student@example.com'],
+            [
+                'name' => 'Demo Student',
+                'password' => Hash::make('Student@12345'),
+            ]  
         );
 
         // Create clubs.
